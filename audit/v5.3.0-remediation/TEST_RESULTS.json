@@ -1,0 +1,41 @@
+{
+  "timestamp": "2026-11-23T20:52:03.634119+00:00",
+  "summary": {
+    "total_executed": 1605,
+    "passed": 1580,
+    "failed": 0,
+    "skipped": 25,
+    "errors": 0,
+    "pass_rate_pct": 100.0
+  },
+  "breakdown": {
+    "core": {
+      "tests": 1526,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 21,
+      "passed": 1505
+    },
+    "integration": {
+      "tests": 36,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 4,
+      "passed": 32
+    },
+    "security": {
+      "tests": 39,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 39
+    },
+    "differential": {
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 4
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "timestamp": 1791496023.6233826,
+  "events_per_source": 10000,
+  "concurrency_sweep": [
+    {
+      "sources": 1,
+      "locked": {
+        "throughput_eps": 1247271.5939121316,
+        "p50_us": 0.4,
+        "p95_us": 0.7,
+        "p99_us": 0.8,
+        "p99_9_us": 7.4011000000000005,
+        "tail_ratio": 18.50275
+      },
+      "lockfree": {
+        "throughput_eps": 2796733.4155670926,
+        "p50_us": 0.1,
+        "p95_us": 0.2,
+        "p99_us": 0.2,
+        "p99_9_us": 0.3001,
+        "tail_ratio": 3.0009999999999994
+      }
+    },
+    {
+      "sources": 2,
+      "locked": {
+        "throughput_eps": 1499250.375071388,
+        "p50_us": 0.4,
+        "p95_us": 0.7,
+        "p99_us": 0.8,
+        "p99_9_us": 2.6008,
+        "tail_ratio": 6.502
+      },
+      "lockfree": {
+        "throughput_eps": 2893058.1047801254,
+        "p50_us": 0.1,
+        "p95_us": 0.2,
+        "p99_us": 0.2,
+        "p99_9_us": 0.6002,
+        "tail_ratio": 6.001999999999999
+      }
+    },
+    {
+      "sources": 4,
+      "locked": {
+        "throughput_eps": 1537757.7185045,
+        "p50_us": 0.4,
+        "p95_us": 0.5,
+        "p99_us": 0.7,
+        "p99_9_us": 1.2001,
+        "tail_ratio": 3.00025
+      },
+      "lockfree": {
+        "throughput_eps": 3102915.9654585817,
+        "p50_us": 0.1,
+        "p95_us": 0.2,
+        "p99_us": 0.2,
+        "p99_9_us": 0.3001,
+        "tail_ratio": 3.0009999999999994
+      }
+    },
+    {
+      "sources": 8,
+      "locked": {
+        "throughput_eps": 1613205.7018622775,
+        "p50_us": 0.4,
+        "p95_us": 0.4,
+        "p99_us": 0.6,
+        "p99_9_us": 2.8002999999999996,
+        "tail_ratio": 7.000749999999998
+      },
+      "lockfree": {
+        "throughput_eps": 3491056.350100112,
+        "p50_us": 0.1,
+        "p95_us": 0.2,
+        "p99_us": 0.2,
+        "p99_9_us": 0.3001,
+        "tail_ratio": 3.0009999999999994
+      }
+    }
+  ]
+}

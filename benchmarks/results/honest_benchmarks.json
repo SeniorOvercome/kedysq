@@ -1,0 +1,106 @@
+{
+  "metadata": {
+    "os": "Windows-11-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+    "cpu_count": 12,
+    "python_version": "3.13.1",
+    "git_commit": "3c91964e506a9ce9fecad4657ea3f5097c054ebe",
+    "timestamp": 1794334698.038208,
+    "timestamp_iso": "2026-11-10T18:18:18Z"
+  },
+  "engine_step": {
+    "repetitions": 30,
+    "events_per_rep": 300,
+    "total_samples": 9000,
+    "latencies_us": {
+      "p50": 13.9,
+      "p95": 21.7,
+      "p99": 67.7,
+      "max": 2363.3
+    },
+    "median_of_p50s_us": 13.65,
+    "run_p50s_us": [
+      14.6,
+      13.2,
+      13.3,
+      13.6,
+      13.7
+    ]
+  },
+  "persistence_always": {
+    "fsync_policy": "always",
+    "total_events": 900,
+    "batch_size": 100,
+    "elapsed_s": 0.0635,
+    "throughput_eps": 14174.2,
+    "batch_latencies_ms": {
+      "p50": 6.848,
+      "p95": 8.77,
+      "p99": 9.514,
+      "max": 9.7
+    }
+  },
+  "persistence_grouped": {
+    "fsync_policy": "grouped_by_time",
+    "total_events": 1800,
+    "batch_size": 200,
+    "elapsed_s": 0.0925,
+    "throughput_eps": 19455.8,
+    "batch_latencies_ms": {
+      "p50": 8.489,
+      "p95": 16.84,
+      "p99": 17.814,
+      "max": 18.057
+    }
+  },
+  "fanout": {
+    "1_clients": {
+      "num_clients": 1,
+      "events_published": 2000,
+      "total_frames_received": 2000,
+      "expected_total_frames": 2000,
+      "delivery_rate_percent": 100.0,
+      "duplicate_frames_count": 0,
+      "publish_throughput_eps": 870549.3,
+      "egress_throughput_frames_per_sec": 361252.1,
+      "publisher_handoff_latency_us": {
+        "p50": 0.7,
+        "p95": 0.8,
+        "p99": 0.9,
+        "max": 6.6
+      }
+    },
+    "10_clients": {
+      "num_clients": 10,
+      "events_published": 2000,
+      "total_frames_received": 20000,
+      "expected_total_frames": 20000,
+      "delivery_rate_percent": 100.0,
+      "duplicate_frames_count": 0,
+      "publish_throughput_eps": 624648.6,
+      "egress_throughput_frames_per_sec": 481273.6,
+      "publisher_handoff_latency_us": {
+        "p50": 1.1,
+        "p95": 1.6,
+        "p99": 2.2,
+        "max": 80.0
+      }
+    },
+    "25_clients": {
+      "num_clients": 25,
+      "events_published": 2000,
+      "total_frames_received": 50000,
+      "expected_total_frames": 50000,
+      "delivery_rate_percent": 100.0,
+      "duplicate_frames_count": 0,
+      "publish_throughput_eps": 963994.8,
+      "egress_throughput_frames_per_sec": 454325.3,
+      "publisher_handoff_latency_us": {
+        "p50": 0.7,
+        "p95": 0.8,
+        "p99": 1.1,
+        "max": 15.0
+      }
+    }
+  }
+}

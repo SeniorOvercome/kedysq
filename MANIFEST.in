@@ -1,0 +1,21 @@
+include README.md
+include LICENSE
+include pyproject.toml
+include setup.py
+
+include src/mdrap_build.py
+recursive-include src/mdrap *.py *.c *.h *.def *.pyi *.jsonl py.typed
+
+prune docs
+prune tests
+prune examples
+prune personas
+prune fuzz
+prune dist
+prune build
+prune scratch
+prune .pytest_cache
+
+global-exclude *.dll *.so *.dylib *.pyd
+global-exclude *.py[cod] __pycache__ *.o *.obj
+global-exclude *.prof *.pstats *.coverage *.tmp *.db *.duckdb *.parquet

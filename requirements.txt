@@ -1,0 +1,37 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+# ==============================================================================
+# MDRAP (Market Data Reliability & Assurance Platform)
+#
+# Core Design Principle (Spec §26): Zero Mandatory Runtime Dependencies.
+# MDRAP's core engine, normalization gateway, 7-rule quality validator,
+# cross-reconciler, and WAL storage are 100% runnable on pure Python stdlib.
+# ==============================================================================
+
+# --- UI & Terminal Visualization (Optional, install with [ui]) ---
+rich>=13.0.0,<14.0.0            # Terminal cockpit and telemetry tables (graceful stdlib fallback if absent)
+
+# --- Live Streaming Ingestion (Optional, install with [feeds]) ---
+websockets>=12.0,<17.0          # Real-time WebSocket feed handlers for Coinbase/Binance public feeds
+
+# --- REST / WebSocket API Distribution (Optional, install with [api]) ---
+fastapi>=0.110.0,<1.0.0         # Institutional REST and WebSocket real-time sidecar server
+uvicorn>=0.28.0,<1.0.0          # High-throughput ASGI server implementation
+httpx>=0.27.0,<1.0.0            # HTTP and ASGI client for testing and distribution webhooks
+
+# --- Columnar Time-Series Analytics (Optional, install with [columnar]) ---
+duckdb>=1.0.0,<2.0.0            # Embedded OLAP database for large historical tick queries
+pyarrow>=20.0.0                 # Apache Parquet columnar serialization
+
+# --- Configuration Management (Optional, install with [yaml]) ---
+pyyaml>=6.0,<7.0                # Legacy YAML support (Native config.toml uses stdlib tomllib)
+
+# --- Automated Testing & Quality Assurance (Dev) ---
+pytest>=9.0.3                   # Production test suite runner
+pytest-timeout>=2.3.0,<3.0.0    # Execution deadlines on streaming, chaos, and IPC tests
+pytest-asyncio>=1.0.0,<2.0.0    # Async test fixture runner for streaming & API endpoints
+pytest-cov>=5.0.0,<7.0.0        # Automated code coverage and branch evaluation
+psutil>=6.0.0,<7.0.0            # Process resource and memory profiling in security tests
+tomli>=1.1.0,<3.0.0; python_version<'3.11' # TOML parser backport for Python 3.10
+# Audit scanner toolchain (`pip-audit`) is isolated in `requirements-audit.txt` so scanner-only
+# transitive dependencies (e.g. CacheControl[filecache] -> filelock) are not conflated with
+# shipped MDRAP runtime or optional application dependencies.

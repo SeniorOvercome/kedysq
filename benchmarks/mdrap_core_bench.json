@@ -1,0 +1,59 @@
+{
+  "metadata": {
+    "platform": "win32",
+    "python_version": "3.13.1",
+    "binary": "mdrap-core.exe",
+    "runs": 5,
+    "events_per_run": 1000000,
+    "timestamp": "2026-10-08 21:47:11Z"
+  },
+  "throughput_eps": {
+    "min": 18004917.0,
+    "median": 18721392.0,
+    "max": 22762877.0,
+    "mean": 19759274.0
+  },
+  "latency_ns_per_tick": {
+    "min": 43.9,
+    "median": 53.4,
+    "max": 55.5,
+    "mean": 51.019999999999996
+  },
+  "runs_detail": [
+    {
+      "run": 1,
+      "events": 1000000,
+      "elapsed_seconds": 0.0534,
+      "throughput_eps": 18721392.0,
+      "latency_ns_per_tick": 53.4
+    },
+    {
+      "run": 2,
+      "events": 1000000,
+      "elapsed_seconds": 0.0549,
+      "throughput_eps": 18231184.0,
+      "latency_ns_per_tick": 54.9
+    },
+    {
+      "run": 3,
+      "events": 1000000,
+      "elapsed_seconds": 0.0555,
+      "throughput_eps": 18004917.0,
+      "latency_ns_per_tick": 55.5
+    },
+    {
+      "run": 4,
+      "events": 1000000,
+      "elapsed_seconds": 0.0474,
+      "throughput_eps": 21076000.0,
+      "latency_ns_per_tick": 47.4
+    },
+    {
+      "run": 5,
+      "events": 1000000,
+      "elapsed_seconds": 0.0439,
+      "throughput_eps": 22762877.0,
+      "latency_ns_per_tick": 43.9
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+services:
+  mdrap-core:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: mdrap-core
+    restart: unless-stopped
+    # Local dev binds to loopback (127.0.0.1) by default. For hardened production,
+    # run: docker compose --profile production up -d (Caddy terminates TLS on 80/443).
+    ports:
+      - "127.0.0.1:8000:8000"   # REST & WebSocket API (Local loopback bind)
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      - PYTHONUNBUFFERED=1
+      - MDRAP_HOST=0.0.0.0
+      - MDRAP_PORT=8000
+      - MDRAP_DB_PATH=/data/mdrap.db
+      - MDRAP_API_KEY_SALT=${MDRAP_API_KEY_SALT:?Set MDRAP_API_KEY_SALT in .env}
+      - MDRAP_INITIAL_ADMIN_KEY=${MDRAP_INITIAL_ADMIN_KEY:-}
+      - MDRAP_CORS_ORIGINS=${MDRAP_CORS_ORIGINS:-}
+      - MDRAP_METRICS_AUTH=${MDRAP_METRICS_AUTH:-1}
+      - POLYGON_API_KEY=${POLYGON_API_KEY:-}
+      - DATABENTO_API_KEY=${DATABENTO_API_KEY:-}
+      - COINBASE_API_KEY=${COINBASE_API_KEY:-}
+      - BINANCE_API_KEY=${BINANCE_API_KEY:-}
+    volumes:
+      - mdrap-data:/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:8000/v1/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  # Hardened TLS Termination & Reverse Proxy via Caddy
+  # Run: docker compose --profile production up -d
+  caddy:
+    image: caddy:2.7-alpine
+    container_name: mdrap-caddy
+    restart: unless-stopped
+    profiles: ["production", "tls"]
+    ports:
+      - "80:80"
+      - "443:443"
+    security_opt:
+      - no-new-privileges:true
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      - mdrap-core
+
+volumes:
+  mdrap-data:
+    name: mdrap-data
+  caddy-data:
+  caddy-config:

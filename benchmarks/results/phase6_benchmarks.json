@@ -1,0 +1,53 @@
+{
+  "metadata": {
+    "os": "Windows-11-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+    "cpu_count": 12,
+    "python_version": "3.13.1",
+    "git_commit": "db37a3e4af410daee5157ff00487a2a89dd7717b",
+    "timestamp": 1793873441.5532227
+  },
+  "python_pipeline": {
+    "num_events": 5000,
+    "elapsed_s": 0.171,
+    "events_per_second": 29233.3,
+    "rss_mb_growth": 0.0,
+    "latencies_us": {
+      "p50": 20.5,
+      "p95": 33.4,
+      "p99": 79.3,
+      "p999": 195.4,
+      "max": 376.7
+    }
+  },
+  "native_pipeline": {
+    "native_accelerated": false,
+    "num_events": 5000,
+    "elapsed_s": 0.0935,
+    "events_per_second": 53456.0
+  },
+  "ingest_log": {
+    "num_events": 5000,
+    "append_elapsed_s": 0.1311,
+    "append_rate_eps": 38136.5,
+    "recovery_elapsed_s": 0.0546,
+    "recovery_rate_eps": 91603.9
+  },
+  "sqlite_projection": {
+    "num_events": 5000,
+    "batch_size": 500,
+    "elapsed_s": 0.0485,
+    "events_per_second": 102994.0
+  },
+  "end_to_end_engine": {
+    "num_events": 5000,
+    "batch_size": 500,
+    "elapsed_s": 0.2901,
+    "events_per_second": 17233.2,
+    "rss_mb_growth": 0.73,
+    "persisted_canonical_ticks": 669,
+    "log_head_offset": 5000,
+    "projection_lag": 0,
+    "health_status": "HEALTHY"
+  }
+}

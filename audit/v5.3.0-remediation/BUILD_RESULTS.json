@@ -1,0 +1,22 @@
+{
+  "timestamp": "2026-11-23T20:44:29.889873+00:00",
+  "status": "SUCCESS",
+  "targets": {
+    "dll": {
+      "path": "src\\mdrap\\_fastpath_native.dll",
+      "exists": true,
+      "size_bytes": 203048
+    },
+    "core_exe": {
+      "path": "src\\mdrap\\mdrap-core.exe",
+      "exists": true,
+      "size_bytes": 382553
+    },
+    "pyd_extension": {
+      "files": [
+        "_fastpath_c.cp313-win_amd64.pyd"
+      ],
+      "count": 1
+    }
+  }
+}

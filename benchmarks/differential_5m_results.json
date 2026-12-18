@@ -1,0 +1,115 @@
+{
+  "timestamp": "2026-10-01 23:32:50",
+  "total_events": 1000000,
+  "total_elapsed_s": 36.19,
+  "overall_eps": 27629.7,
+  "total_discrepancies": 0,
+  "seeds": [
+    {
+      "seed": 42,
+      "events": 200000,
+      "elapsed_s": 6.891,
+      "eps": 29023.2,
+      "counts": {
+        "VALID": 181082,
+        "SUSPICIOUS": 8595,
+        "INVALID": 10323
+      },
+      "reasons": {
+        "SCHEMA_VIOLATION": 6669,
+        "DUPLICATE": 2978,
+        "SEQUENCE_GAP": 2491,
+        "CROSSED_QUOTE": 776,
+        "STALE": 1667,
+        "OUT_OF_ORDER": 2018,
+        "PRICE_ANOMALY": 2786
+      },
+      "discrepancies": 0
+    },
+    {
+      "seed": 1337,
+      "events": 200000,
+      "elapsed_s": 7.366,
+      "eps": 27150.9,
+      "counts": {
+        "VALID": 181195,
+        "SUSPICIOUS": 8396,
+        "INVALID": 10409
+      },
+      "reasons": {
+        "SCHEMA_VIOLATION": 6728,
+        "PRICE_ANOMALY": 2804,
+        "STALE": 1667,
+        "CROSSED_QUOTE": 788,
+        "DUPLICATE": 2999,
+        "OUT_OF_ORDER": 1976,
+        "SEQUENCE_GAP": 2330
+      },
+      "discrepancies": 0
+    },
+    {
+      "seed": 777,
+      "events": 200000,
+      "elapsed_s": 7.802,
+      "eps": 25634.3,
+      "counts": {
+        "VALID": 181297,
+        "SUSPICIOUS": 8443,
+        "INVALID": 10260
+      },
+      "reasons": {
+        "SCHEMA_VIOLATION": 6641,
+        "DUPLICATE": 2988,
+        "STALE": 1667,
+        "SEQUENCE_GAP": 2355,
+        "OUT_OF_ORDER": 1957,
+        "PRICE_ANOMALY": 2807,
+        "CROSSED_QUOTE": 758
+      },
+      "discrepancies": 0
+    },
+    {
+      "seed": 2026,
+      "events": 200000,
+      "elapsed_s": 7.179,
+      "eps": 27858.3,
+      "counts": {
+        "VALID": 181200,
+        "SUSPICIOUS": 8461,
+        "INVALID": 10339
+      },
+      "reasons": {
+        "SCHEMA_VIOLATION": 6685,
+        "SEQUENCE_GAP": 2342,
+        "DUPLICATE": 3002,
+        "OUT_OF_ORDER": 2063,
+        "STALE": 1667,
+        "CROSSED_QUOTE": 768,
+        "PRICE_ANOMALY": 2731
+      },
+      "discrepancies": 0
+    },
+    {
+      "seed": 99999,
+      "events": 200000,
+      "elapsed_s": 6.95,
+      "eps": 28776.3,
+      "counts": {
+        "VALID": 181410,
+        "SUSPICIOUS": 8383,
+        "INVALID": 10207
+      },
+      "reasons": {
+        "DUPLICATE": 2841,
+        "SCHEMA_VIOLATION": 6681,
+        "STALE": 1667,
+        "SEQUENCE_GAP": 2315,
+        "PRICE_ANOMALY": 2795,
+        "OUT_OF_ORDER": 1942,
+        "CROSSED_QUOTE": 773
+      },
+      "discrepancies": 0
+    }
+  ],
+  "status": "PASSED"
+}

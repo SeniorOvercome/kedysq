@@ -1,0 +1,207 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+[build-system]
+requires = ["setuptools>=61.0", "wheel>=0.40.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mdrap"
+dynamic = ["version"]
+description = "Market Data Reliability & Acceleration Platform - Financial market infrastructure for converting noisy market feeds into validated canonical streams"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "MDRAP Team" }
+]
+keywords = [
+    "market-data",
+    "hft",
+    "trading",
+    "bbo",
+    "nbbo",
+    "cryptocurrency",
+    "finance",
+    "latency",
+    "data-quality",
+    "infrastructure"
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Financial and Insurance Industry",
+    "Topic :: Office/Business :: Financial :: Investment",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: C",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    # MDRAP core platform has zero mandatory external dependencies (pure Python stdlib).
+]
+
+[project.optional-dependencies]
+api = [
+    "fastapi>=0.110.0",
+    "uvicorn>=0.28.0",
+    "httpx>=0.27.0",
+]
+ui = [
+    "rich>=13.0.0",
+]
+config = [
+    "pyyaml>=6.0",
+]
+# Both extra names are retained for compatibility with existing install commands.
+yaml = [
+    "pyyaml>=6.0",
+]
+feeds = [
+    "websockets>=12.0,<17.0",
+]
+all = [
+    "rich>=13.0.0",
+    "websockets>=12.0,<17.0",
+    "fastapi>=0.110.0",
+    "uvicorn>=0.28.0",
+    "httpx>=0.27.0",
+    "pyyaml>=6.0",
+]
+test = [
+    "pytest>=9.0.3",
+    "pytest-timeout>=2.3.0",
+    "pytest-asyncio>=1.0.0",
+    "pytest-cov>=5.0.0",
+    "rich>=13.0.0",
+    "pyyaml>=6.0",
+    "fastapi>=0.110.0",
+    "httpx>=0.27.0",
+    "duckdb>=0.9.0",
+    "pyarrow>=20.0.0",
+    "websockets>=12.0,<17.0",
+    "psutil>=6.0.0",
+    "tomli>=1.1.0; python_version<'3.11'",
+    "setuptools>=61.0",
+    "build>=1.0.0",
+    "wheel>=0.40.0",
+]
+audit = [
+    "pip-audit>=2.7.0,<3.0.0",
+]
+dev = [
+    "setuptools>=61.0",
+    "build>=1.0.0",
+    "wheel>=0.40.0",
+    "ruff>=0.1.0",
+    "pytest>=9.0.3",
+    "pytest-timeout>=2.3.0",
+    "pytest-asyncio>=1.0.0",
+    "pytest-cov>=5.0.0",
+    "rich>=13.0.0",
+    "pyyaml>=6.0",
+    "fastapi>=0.110.0",
+    "httpx>=0.27.0",
+    "duckdb>=0.9.0",
+    "pyarrow>=20.0.0",
+    "websockets>=12.0,<17.0",
+    "psutil>=6.0.0",
+    "tomli>=1.1.0; python_version<'3.11'",
+]
+
+# MDRAP Extension Entry Points
+# Third-party packages can register extensions by declaring entries in these groups:
+#   - mdrap.adapters: Feed adapters implementing the FeedAdapter protocol
+#   - mdrap.quality_rules: Initializers that register custom quality rules
+#   - mdrap.storage_backends: Storage engines implementing the StorageBackend protocol
+#   - mdrap.auth_providers: Auth/entitlement providers implementing AuthProvider
+#   - mdrap.output_sinks: Event delivery sinks implementing OutputSink
+#   - mdrap.alert_sinks: Alert delivery sinks implementing AlertSink
+
+[project.scripts]
+mdrap = "mdrap.cli:main"
+
+[project.entry-points."mdrap.adapters"]
+template = "mdrap.adapters.template:TemplateAdapter"
+reference = "mdrap.adapters.reference:ReferenceFeedAdapter"
+
+[tool.setuptools]
+py-modules = []
+package-dir = {"" = "src"}
+
+[tool.setuptools.cmdclass]
+build_py = "mdrap_build.CleanBuildPy"
+build_ext = "mdrap_build.FastpathBuildExt"
+
+[tool.setuptools.dynamic]
+version = {attr = "mdrap._version.__version__"}
+
+[tool.setuptools.package-data]
+"mdrap" = [
+    "fastpath.c",
+    "_fastpath_c.c",
+    "mdrap_core.c",
+    "rules.def",
+    "py.typed",
+    "*.pyi",
+    "samples/*.jsonl",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["mdrap", "mdrap.*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = ["--strict-markers", "-m", "not slow and not network and not timing"]
+markers = [
+    "slow: marks tests as slow (stress/throughput/soak — deselected by default, run with pytest -m slow)",
+    "network: marks tests that require external network access (deselected by default, run with pytest -m network)",
+    "native: marks tests that inherently require compiled native C fastpath/SHM binaries",
+    "timing: marks wall-clock latency, drift, and throughput threshold tests (deselected by default, run with pytest -m timing)",
+]
+filterwarnings = [
+    "ignore:.*PytestDeprecationWarning.*:DeprecationWarning",
+    "ignore:.*pytest_asyncio.*:DeprecationWarning",
+    "ignore:.*StarletteDeprecationWarning.*",
+    "ignore:.*Using .httpx. with .starlette.testclient.*:DeprecationWarning",
+    "ignore:.*is deprecated in MDRAP v3.0.0.*:DeprecationWarning",
+    "ignore:.*deprecated and non-core to the market data engine.*:DeprecationWarning",
+    "ignore:.*QuarantineManager in mdrap.quarantine is deprecated.*:DeprecationWarning",
+    "ignore:.*websockets.legacy is deprecated.*:DeprecationWarning",
+    "ignore:.*websockets.server.WebSocketServerProtocol is deprecated.*:DeprecationWarning",
+    "ignore:.*scheduled for migration to mdrap_analytics.*:DeprecationWarning",
+]
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+ignore = [
+    "E501",  # Line length handled by formatter
+    "W291",  # Trailing whitespace in multiline SQL statements
+    "F403",  # Star imports in modular CLI and package shims
+    "F405",  # Undefined from star imports
+    "F401",  # Unused imports in package shims and interfaces
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["E402"]
+"scripts/**" = ["E402"]
+"tools/**" = ["E402"]
+"benchmarks/**" = ["E402"]
+
+
+[tool.mypy]
+python_version = "3.10"
+ignore_missing_imports = true
+warn_unused_ignores = true
+show_error_codes = true
+
+[tool.cibuildwheel]
+build-verbosity = 1
+archs = ["auto64"]
+skip = ["pp*", "*i686", "*musllinux*"]
