@@ -8,7 +8,7 @@
 # ==============================================================================
 
 # --- UI & Terminal Visualization (Optional, install with [ui]) ---
-rich>=13.0.0,<14.0.0            # Terminal cockpit and telemetry tables (graceful stdlib fallback if absent)
+rich>=13.0.0,<16.0.0            # Terminal cockpit and telemetry tables (graceful stdlib fallback if absent)
 
 # --- Live Streaming Ingestion (Optional, install with [feeds]) ---
 websockets>=12.0,<17.0          # Real-time WebSocket feed handlers for Coinbase/Binance public feeds
